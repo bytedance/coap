@@ -44,6 +44,7 @@ def setup_params(self, params: Iterable[nn.parameter.Parameter]):
     params_to_optimize = []
 
     for param_group in param_groups:
+        param_group = param_group.copy()
         params = param_group.pop("params")
 
         # Group params into different sets given the dim
